@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VR 虛擬實境導覽整合平台</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+      background-color: #f4f7f9;
+      color: #2c3e50;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* 頂部淺色系導覽列 */
+    header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #dce4ec;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      z-index: 10;
+    }
+
+    .site-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1e3a5f;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 10px;
+    }
+
+    .tab-btn {
+      padding: 8px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background-color: #f8fafc;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background-color: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .tab-btn.active {
+      background-color: #e0f2fe;
+      border-color: #38bdf8;
+      color: #0369a1;
+    }
+
+    /* 內容顯示區 */
+    main {
+      flex: 1;
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .vr-frame {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: none;
+    }
+
+    .vr-frame.active {
+      display: block;
+    }
+
+    /* 手機版響應式調整 */
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px 16px;
+      }
+      .tab-btn {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="site-title">VR 虛擬實境導覽整合系統</div>
+    <nav class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('vr1', this)">場景一：HW11 VR 導覽</button>
+      <button class="tab-btn" onclick="switchTab('vr2', this)">場景二：VR2 Tour 導覽</button>
+    </nav>
+  </header>
+
+  <main>
+    <iframe 
+      id="vr1" 
+      class="vr-frame active" 
+      src="https://jaslinewu1002-debug.github.io/hw11/vr" 
+      allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen" 
+      allowfullscreen>
+    </iframe>
+
+    <iframe 
+      id="vr2" 
+      class="vr-frame" 
+      src="https://jaslinewu1002-debug.github.io/vr2/tour" 
+      allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen" 
+      allowfullscreen>
+    </iframe>
+  </main>
+
+  <script>
+    function switchTab(frameId, clickedBtn) {
+      // 隱藏所有 iframe
+      const frames = document.querySelectorAll('.vr-frame');
+      frames.forEach(frame => frame.classList.remove('active'));
+
+      // 移除所有按鈕的 active 狀態
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+
+      // 顯示選中的 iframe 與按鈕樣式
+      document.getElementById(frameId).classList.add('active');
+      clickedBtn.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
